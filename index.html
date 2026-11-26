@@ -21,5 +21,30 @@
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- Background Audio -->
+    <audio id="bg-music" loop autoplay>
+      <source src="/my-portfolio/Bilando.mp3" type="audio/mpeg" />
+      <source src="/my-portfolio/Bilando.mpeg" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      const bgMusic = document.getElementById('bg-music');
+      bgMusic.volume = 0.3;
+
+      function startMusic() {
+        bgMusic.play().then(() => {
+          window.removeEventListener('click', startMusic);
+          window.removeEventListener('touchstart', startMusic);
+          window.removeEventListener('keydown', startMusic);
+        }).catch(() => {});
+      }
+
+      startMusic();
+      window.addEventListener('click', startMusic);
+      window.addEventListener('touchstart', startMusic);
+      window.addEventListener('keydown', startMusic);
+    </script>
+
   </body>
 </html>
